@@ -1,12 +1,20 @@
-# Raksha — Disaster & Emergency Medical Response Network
+# Raksha — An AI-Enabled Smart Ambulance
 
-> **Core Goal**: Reduce the critical delay between a medical emergency and life-saving treatment by connecting patients, doctors, ambulances, paramedics, hospitals, and emergency control rooms in one unified, role-isolated response network.
+> **Smart India Hackathon 2026** | **Problem Statement ID:** `SIH26203` | **Theme:** Smart Vehicles | **Category:** Software  
+> **Team:** `HEXTECHBPPIMT` (Team ID: `165202`) | **Live Demo:** https://rakshasih.vercel.app/
+
+> **Core Goal**: Reduce the critical delay between a medical emergency and life-saving treatment by connecting patients, smart ambulances, doctors, paramedics, hospitals, and emergency control rooms in one unified, role-isolated response network.
 
 ---
 
 ## Overview
 
-**Raksha** is a Smart India Hackathon (SIH) emergency coordination and disaster response web application. It combines **6 dedicated operational portals** (including a **Smart Ambulance** portal), a real-time **Three.js 3D Patient Digital Twin**, **Offline-First & SMS Fallback** emergency communication, **GIS routing & LiDAR-assisted rerouting**, **Digital Green Corridor** management for organ transport and critical trauma, **Medical QR Identity**, and **multilingual AI decision-support** tools.
+**Raksha** (*An AI-Enabled Smart Ambulance*) is a Smart India Hackathon (SIH 2026) emergency coordination and disaster response web application for *Problem Statement SIH26203 — Student Innovation: Creating intelligent devices to improve commutation sector.*
+
+It combines **6 dedicated operational portals** (the 5-role SIH ecosystem plus a dedicated **Paramedic** portal), a real-time **Three.js 3D Patient Digital Twin**, **Offline-First & SMS Fallback** emergency communication, **GIS routing & LiDAR-assisted rerouting**, **Digital Green Corridor** management for organ transport and critical trauma, **Medical QR Identity**, and **multilingual AI decision-support** tools.
+
+### End-to-End Emergency Pipeline
+`1. Patient SOS (Live GPS)` → `2. AI Emergency Assessment` → `3. Smart Ambulance Selection` → `4. Vehicle Activated` → `5. GPS + Traffic + LiDAR Simulation` → `6. Dynamic Rerouting & Green Corridor` → `7. Live Monitoring (Vitals / 3D Digital Twin)` → `8. Doctor & Hospital Pre-Alert & Handover`
 
 > **Current Architecture Note**: Out of the box, the React frontend runs standalone by seeding initial data from `server/data.js` and persisting state in `localStorage` via `src/context/EmergencyContext.jsx`. A standalone Express REST API (`server/index.js`) and PostgreSQL reference schema (`server/schema.sql`) are also included in this repository. See [backend_integration_guide.md](backend_integration_guide.md) for wiring the frontend to the hosted API.
 
@@ -47,7 +55,9 @@
 | **Utilities** | `qrcode`, `clsx`, `tailwind-merge` |
 | **Backend (Standalone API)** | Node.js, Express 4, CORS (in-memory store seeded from `server/data.js`) |
 | **Database Schema** | PostgreSQL reference schema (`server/schema.sql`) |
-| **Deployment** | Vercel SPA routing (`vercel.json`) |
+| **Deployment** | Vercel SPA routing (`vercel.json`) — Live at https://rakshasih.vercel.app/ |
+
+> **Roadmap (from SIH 2026 Architecture)**: Planned production extensions include WebSocket real-time streaming, PostGIS geospatial queries, Redis real-time caching, React Native mobile apps, and live hardware IoT/LiDAR sensor integration. In the current web prototype, telemetry and LiDAR detection run in simulation mode.
 
 ---
 
