@@ -6,7 +6,7 @@
 
 ## Overview
 
-**Raksha** is a Smart India Hackathon (SIH) emergency coordination and disaster response web application. It combines **6 dedicated operational portals**, a real-time **Three.js 3D Patient Digital Twin**, **Offline-First & SMS Fallback** emergency communication, **GIS routing & LiDAR-assisted rerouting**, **Digital Green Corridor** management for organ transport and critical trauma, **Medical QR Identity**, and **multilingual AI decision-support** tools.
+**Raksha** is a Smart India Hackathon (SIH) emergency coordination and disaster response web application. It combines **6 dedicated operational portals** (including a **Smart Ambulance** portal), a real-time **Three.js 3D Patient Digital Twin**, **Offline-First & SMS Fallback** emergency communication, **GIS routing & LiDAR-assisted rerouting**, **Digital Green Corridor** management for organ transport and critical trauma, **Medical QR Identity**, and **multilingual AI decision-support** tools.
 
 > **Current Architecture Note**: Out of the box, the React frontend runs standalone by seeding initial data from `server/data.js` and persisting state in `localStorage` via `src/context/EmergencyContext.jsx`. A standalone Express REST API (`server/index.js`) and PostgreSQL reference schema (`server/schema.sql`) are also included in this repository. See [backend_integration_guide.md](backend_integration_guide.md) for wiring the frontend to the hosted API.
 
@@ -18,7 +18,7 @@
 | :--- | :--- | :--- |
 | **Patient Portal** | `src/portals/PatientPortal.jsx` | One-tap Emergency SOS with GPS capture, disaster/emergency categorization, triage assessment, live ambulance tracking, hospital resource directory, on-duty doctor directory, Medical QR card, and multilingual AI prescription simplifier (**English, Hindi, Bengali, Marathi, Tamil**). |
 | **Doctor Portal** | `src/portals/DoctorPortal.jsx` | Incoming emergency alerts with ETA and triage severity, Break-Glass emergency access override with audit logging, digital prescriptions & trauma bay orders, AI clinical history summary, and 3D Digital Twin inspection. |
-| **Ambulance Portal** | `src/portals/AmbulancePortal.jsx` | Turn-by-turn emergency routing, pre-trip equipment checklist, crew safety SOS, Digital Green Corridor organ transport workflow (cold ischemia timers, temperature telemetry, handover confirmation), LiDAR obstacle detection, and smart rerouting. |
+| **Ambulance Portal (Smart Ambulance)** | `src/portals/AmbulancePortal.jsx` | **Smart Ambulance** dispatch & matching, turn-by-turn emergency routing, pre-trip equipment checklist, crew safety SOS, Digital Green Corridor organ transport workflow (cold ischemia timers, temperature telemetry, handover confirmation), LiDAR obstacle detection, smart rerouting, and offline/SMS fallback telemetry. |
 | **Paramedic Portal** | `src/portals/ParamedicPortal.jsx` | Pre-hospital trauma workflow, Paramedic AI Assistant (`ParamedicAIAssistant.jsx`), pre-treatment equipment checklist (`PreTreatmentEquipmentChecklist.jsx`), live vitals & ECG logging, and 3D Digital Twin updates. |
 | **Hospital Portal** | `src/portals/HospitalPortal.jsx` | Real-time resource management (general beds, ICU beds, ventilators, oxygen reserves, blood bank inventory by group), incoming ambulance arrival countdowns, and trauma bay readiness. |
 | **Control Room Portal** | `src/portals/ControlRoomPortal.jsx` | City-wide emergency monitoring, Disaster Swarm Map, smart traffic signal preemption (Green Wave toggle), ambulance/hospital reassignment, multi-ambulance mass-casualty dispatch, inbound SMS feed, and audit log tracking. |
@@ -27,6 +27,7 @@
 
 ## Key Modules & Capabilities
 
+- **Smart Ambulance System**: Equipment-aware Smart Ambulance matching, live GPS & speed telemetry, turn-by-turn routing (`AmbulancePortal.jsx`), pre-trip equipment verification, crew safety SOS, LiDAR obstacle detection (`LidarObstacleDetector.jsx`), smart rerouting (`ReroutingSystem.jsx`), Digital Green Corridor coordination, and offline/SMS fallback support (`offlineSyncService.js`).
 - **3D Patient Digital Twin (`Three.js`)**: Real-time anatomical & physiological patient view (`DigitalTwin3D.jsx`, `DigitalTwinModal.jsx`, `digitalTwinService.js`) tracking live vitals, organ status, consciousness, GCS score, ECG rhythm, treatments, medications, and chronological event timeline.
 - **Live ECG & Audio Telemetry**: Real-time heart rate ECG waveform visualization (`HeartRateEcgGraph.jsx`) paired with synthesized monitor beep audio (`heartBeeper.js`).
 - **Offline-First & SMS Fallback Engine**: Supports 4 connectivity modes — `online`, `weak_network`, `offline`, and `sms_fallback` (`offlineSyncService.js`, `OfflineEmergencyTerminal.jsx`, `OfflineSmsBanner.jsx`, `InboundSmsFeed.jsx`) with local queueing, vitals buffering, and role-specific emergency SMS contacts.
